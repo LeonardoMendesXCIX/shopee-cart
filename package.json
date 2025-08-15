@@ -1,0 +1,55 @@
+{
+  "name": "shopee-cart-nodejs",
+  "version": "1.0.0",
+  "description": "Sistema de carrinho de compras moderno inspirado na Shopee - Projeto educacional com Node.js, Express, JWT e SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "echo 'Build completed successfully'",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "heroku-postbuild": "npm install"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "jwt",
+    "sqlite",
+    "ecommerce",
+    "cart",
+    "shopee",
+    "api-rest",
+    "portfolio"
+  ],
+  "author": {
+    "name": "Leonardo Mendes",
+    "email": "lbelodasilvamendes@outlook.com"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.3",
+    "@babel/preset-env": "^7.28.3",
+    "babel-jest": "^30.0.5",
+    "jest": "^30.0.5",
+    "mongodb-memory-server": "^10.2.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^7.1.4"
+  }
+}

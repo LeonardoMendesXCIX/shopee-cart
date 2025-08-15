@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopee Cart - Sistema de Carrinho de Compras</title>
+    <meta name="description" content="Sistema moderno de carrinho de compras inspirado na Shopee - Desenvolvido por Leonardo Mendes">
+    <meta name="author" content="Leonardo Mendes">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Carregando Shopee Cart...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Shopee Cart</span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Buscar produtos...">
+                        <button id="search-btn" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="user-actions">
+                    <!-- Cart -->
+                    <div class="cart-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+
+                    <!-- User Menu -->
+                    <div class="user-menu" id="user-menu">
+                        <div class="user-avatar" id="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="user-info" id="user-info" style="display: none;">
+                                <p class="user-name" id="user-name"></p>
+                                <p class="user-email" id="user-email"></p>
+                            </div>
+                            <div class="dropdown-menu">
+                                <a href="#" id="profile-link" style="display: none;">
+                                    <i class="fas fa-user"></i> Meu Perfil
+                                </a>
+                                <a href="#" id="orders-link" style="display: none;">
+                                    <i class="fas fa-box"></i> Meus Pedidos
+                                </a>
+                                <a href="#" id="login-link">
+                                    <i class="fas fa-sign-in-alt"></i> Entrar
+                                </a>
+                                <a href="#" id="register-link">
+                                    <i class="fas fa-user-plus"></i> Cadastrar
+                                </a>
+                                <a href="#" id="logout-link" style="display: none;">
+                                    <i class="fas fa-sign-out-alt"></i> Sair
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Bem-vindo ao Shopee Cart</h1>
+                    <p>Descubra os melhores produtos com a melhor experiência de compra online</p>
+                    <button class="cta-button" id="explore-btn">
+                        <i class="fas fa-search"></i>
+                        Explorar Produtos
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories" id="categories-section">
+            <div class="container">
+                <h2>Categorias</h2>
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products" id="featured-section">
+            <div class="container">
+                <h2>Produtos em Destaque</h2>
+                <div class="products-grid" id="featured-products">
+                    <!-- Featured products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- All Products -->
+        <section class="all-products" id="products-section">
+            <div class="container">
+                <div class="products-header">
+                    <h2>Todos os Produtos</h2>
+                    <div class="filters">
+                        <select id="category-filter">
+                            <option value="">Todas as Categorias</option>
+                        </select>
+                        <select id="sort-filter">
+                            <option value="created_at-DESC">Mais Recentes</option>
+                            <option value="price-ASC">Menor Preço</option>
+                            <option value="price-DESC">Maior Preço</option>
+                            <option value="name-ASC">A-Z</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="products-grid" id="all-products">
+                    <!-- All products will be loaded here -->
+                </div>
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Meu Carrinho</h3>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cart-content">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer" id="cart-footer">
+            <!-- Cart summary and checkout button will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Entrar</h3>
+                <button class="close-modal" data-modal="login-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="login-form" class="modal-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Entrar
+                </button>
+            </form>
+            <p class="modal-footer">
+                Não tem conta? 
+                <a href="#" id="switch-to-register">Cadastre-se</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cadastrar</h3>
+                <button class="close-modal" data-modal="register-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="register-form" class="modal-form">
+                <div class="form-group">
+                    <label for="register-name">Nome Completo</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Senha</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    Cadastrar
+                </button>
+            </form>
+            <p class="modal-footer">
+                Já tem conta? 
+                <a href="#" id="switch-to-login">Entre aqui</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="product-modal-title">Detalhes do Produto</h3>
+                <button class="close-modal" data-modal="product-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="product-details" id="product-details">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container">
+        <!-- Toast notifications will appear here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Shopee Cart</h4>
+                    <p>Sistema moderno de carrinho de compras desenvolvido com Node.js, Express e SQLite.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Desenvolvedor</h4>
+                    <p><strong>Leonardo Mendes</strong></p>
+                    <p>Email: lbelodasilvamendes@outlook.com</p>
+                    <p>GitHub: <a href="https://github.com/LeonardoMendesXCIX" target="_blank">LeonardoMendesXCIX</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tecnologias</h4>
+                    <ul>
+                        <li>Node.js & Express</li>
+                        <li>SQLite Database</li>
+                        <li>JWT Authentication</li>
+                        <li>HTML5, CSS3, JavaScript</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Shopee Cart - Desenvolvido por Leonardo Mendes</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
