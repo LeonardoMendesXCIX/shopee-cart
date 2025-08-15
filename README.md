@@ -340,7 +340,7 @@ Contribuições são sempre bem-vindas! Para contribuir:
 </div>
 
 ### **🎯 Sobre Mim**
-Desenvolvedor com foco em tecnologias modernas e boas práticas de desenvolvimento. Especializado em Node.js, React e arquiteturas escaláveis. Sempre buscando aprender e compartilhar conhecimento com a comunidade.
+Estudante Fullstack em desenvolvimento web, com foco em tecnologias modernas e boas práticas de desenvolvimento. Aprendendo Node.js, React e arquiteturas escaláveis. Sempre buscando aprender e compartilhar conhecimento com a comunidade.
 
 ### **💼 Projetos em Destaque**
 - 🛒 **Shopee Cart** - Sistema de e-commerce completo
